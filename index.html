@@ -8,7 +8,7 @@
     <title>FloraDesk</title>
 </head>
 
-<body class="bg-stone-90 text-stone-800 min-h-screen p-4 md:p-6 flex flex-col gap-4">
+<body class="bg-stone-50 text-stone-800 min-h-screen p-4 md:p-6 flex flex-col gap-6">
 
     <header class="max-w-7xl mx-auto w-full mb-6 md:mb-8">
             <div class="flex flex-cols items-center bg-green-700 px-5 py-4 md:px-7 md:py-4 rounded-xl shadow-sm border border-stone-200 ">
@@ -27,22 +27,22 @@
        
         <section class="flex flex-col gap-3 md:pl-10 md:pr-10 ">
              <h3 class="text-xl font-bold">Tableau de bord</h3>
-             <div class="grid grid-cols-3 gap-3 h-20 ">
-            <div class="border border-stone-200 text-center bg-green-700 rounded-xl place-content-center shadow-sm">
-                <h4 class="text-white">Références total</h4>
-                <span id="total-cat" class="total-cat text-yellow-400 font-bold text-lg"></span>
+             <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 ">
+            <div class="p-3 border-stone-200 bg-green-700 rounded-xl shadow-sm min-h-[5.5rem]">
+                <h4 class="text-white">Références</h4>
+                <span id="total-cat" class="total-cat text-yellow-400 font-bold text-2xl"></span>
             </div>
-            <div class="border border-stone-200 text-center bg-green-700 rounded-xl place-content-center shadow-sm">
-                <h4 class="text-white">Quantité</h4>
-                <span id="total-qte" class="total-qte text-yellow-400 font-bold text-lg"></span>
+            <div class="p-3 border-stone-200 bg-green-700 rounded-xl shadow-sm min-h-[5.5rem]">
+                <h4 class="text-white">Unités en stock</h4>
+                <span id="total-qte" class="total-qte text-yellow-400 font-bold text-2xl"></span>
             </div>
-            <div class="border border-stone-200 text-center bg-green-700 rounded-xl place-content-center shadow-sm">
-                <h4 class="text-white">Total</h4>
-                <span id="total-price" class="total-price text-yellow-400 font-bold text-lg"></span>
+            <div class="p-3 border-stone-200 bg-green-700 rounded-xl shadow-sm min-h-[5.5rem]">
+                <h4 class="text-white">Valeur du stock</h4>
+                <span id="total-price" class="total-price text-yellow-400 font-bold text-2xl"></span>
             </div>
-            <div class=" border-stone-200 text-center bg-green-700 rounded-xl place-content-center shadow-sm">
-                <h4 class="text-white">Stock critique</h4>
-                <span id="critical-stock" class="total-price text-yellow-400 font-bold text-lg ">
+            <div class="p-3 border-stone-200 bg-green-700 rounded-xl shadow-sm min-h-[5.5rem]">
+                <h4 class="text-white">Stock critique (≤ 5)</h4>
+                <span id="critical-stock" class="total-price text-yellow-400 font-bold text-2xl ">
                     
                 </span>
             </div>
@@ -50,41 +50,33 @@
         </section>
     </main>
 
-    <section class="flex flex-col gap-3 pl-10 pr-10 pt-5 items-center">
-        <div>
-            <h4 class="text-lg font-bold">Météo Actuelle</h4>
-        </div>
-        <div class="flex flex-cols border border-stone-300 rounded-lg p-2 bg-green-100 gap-10 w-200 items-center shadow-sm">
+    <section id="meteo" class="flex flex-col gap-3 pl-10 pr-10 pt-5">
+            <h2 class="text-xl font-bold">Météo Actuelle Pour La Pépinière</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-[min(0,1fr)_minmax(0,2fr)] border border-stone-200 rounded-xl p-4 bg-white gap-4 md:p-6 shadow-sm">
 
-            <div class="flex flex-col gap-3">
-            <label for="" class="font-medium text-black">Saisie une ville</label>
-            <input type="text" class="w-80 pl-1 border border-stone-400 rounded-sm text-black ">
-            <label for="" class="font-medium text-black">Sélection une ville </label>
-            <select name="" id="" class="w-80 border border-stone-400 rounded-sm ">
-                <option value="" class="text-center">SAFI - MAROC</option>
-            </select>
-        </div>  
-        <div class="flex flex-rows items-center gap-15">
-            <div class="flex flex-rows">
-                <img src="https://www.accuweather.com/images/weathericons/v2a/01.svg" alt="">
-                <span class="text-3xl font-bold text-center">22°</span>
-            </div>
-        <div class="flex flex-col gap-5">
-            <div class="">
-            <span class="text-green-600">Température </span>
-            <span class="">22°</span>
-            </div>
-            <div>
-            <span class="text-green-600">Vent </span>
-            <span>ESE 17 km/h</span>
-            </div>
-            <div>
-            <span class="text-green-600">Rafales de vent </span>
-            <span>23 km/h</span>
-            </div>
-        </div>
+            <form id="weather-form" class="flex flex-col gap-3">
+                <div class="flex flex-col gap-1">
+                    <label for="" class="font-medium text-black">Choisir une ville</label>
+                    <select name="" id="city-select" class="w-80 border border-stone-400 rounded-sm ">
+                        <option value="Safi">Safi</option>
+                        <option value="Rabat">Rabat</option>
+                        <option value="Casablanca">Casablanca</option>
+                        <option value="Marakech">Marakech</option>
+                        <option value="Nador">Nador</option>
+                        <option value="Youssofia">Youssofia</option>
+                    </select>
+                </div>
+                <div class="flex flex-col gap-1">
+                <label for="" class="font-medium text-black">Saisir une ville </label>
+                 <input type="text" class="w-80 pl-1 border border-stone-400 rounded-sm text-black ">
+                 <button class="bg-green-700 text-white rounded w-80 h-8 mt-3 cursor-pointer">Rechercher</button>
+                </div>
+                </form>  
 
-        </div>
+                <div id="weather-panel" class="min-h-40 flex flex-col justify-center ">
+
+                </div>
     </section>
 
     <section class="">
