@@ -21,6 +21,10 @@ export function validePlant(data){
         formErrors.textContent = "La quantité doit être un entier (6 chiffres maximum)."
         return false
     }
+    if(!REGEX.price.test(String(data.price)) || data.price <= 0) {
+        formErrors.textContent = "Le prix doit être un nombre supérieur à 0."
+        return false
+    }
     if(!data.category){
         formErrors.textContent = "Choisissez une catégorie."
         return false
