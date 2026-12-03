@@ -1,4 +1,5 @@
-import { renderPlants } from "./ui.js"
+import { getTotalCategories, renderPlants } from "./ui.js"
+import { validePlant } from "./validation.js"
 
 const showModal = document.getElementById("addBtn")
 const closeModal = document.getElementById("close-modal")
@@ -19,7 +20,10 @@ const plantImage = document.getElementById("f-img")
 let editingId = null
 
 const getPlants = () => JSON.parse(localStorage.getItem("plants")) || []
-const savePLants = (plants) => {localStorage.setItem("plants" , JSON.stringify(plants))}
+const savePLants = (plants) => {localStorage.setItem("plants" , JSON.stringify(plants))
+     renderPlants(plants)
+     getTotalCategories(plants)
+}
 
 showModal.addEventListener("click" , ()=> {
     plantModal.classList.remove("hidden")
@@ -45,6 +49,7 @@ const newPlant =  {
     price : Number(plantPrice.value) , 
     image : "https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80" 
 }
+if(!validePlant(newPlant)) return
 let plants = getPlants()
 if (editingId !== null){
     plants = plants.map(plant => String(plant.id) === String(editingId) ? newPlant : plant)
@@ -58,7 +63,6 @@ plantModal.classList.add("hidden")
 plantForm.reset()
 })
 
-
 cardsHolder.addEventListener("click" ,  (e) => {
 
     const button = e.target.closest("button[data-action]")
@@ -69,7 +73,7 @@ cardsHolder.addEventListener("click" ,  (e) => {
     if(button.dataset.action === "edit"){
         const plant = getPlants().find(plant => plant.id === id)
         if(!plant) return ;
-        editingId = plant.id
+        editingId = (plant.id)
         plantName.value = plant.name
         plantNameScience.value = plant.scientificName;
         plantCategory.value = plant.category;
@@ -84,6 +88,6 @@ cardsHolder.addEventListener("click" ,  (e) => {
     
     if (button.dataset.action === "delete") {
         if(!confirm("Voulez-vous supprimer ce produit ?")) return;
-        savePLants().filter(plant => String(plant.id) !== id)
+        savePLants(getPlants().filter(plant => String(plant.id) !== id))
     }
 })
