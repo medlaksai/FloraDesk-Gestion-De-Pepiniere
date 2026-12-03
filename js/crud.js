@@ -19,9 +19,7 @@ const plantImage = document.getElementById("f-img")
 let editingId = null
 
 const getPlants = () => JSON.parse(localStorage.getItem("plants")) || []
-const savePLants = (plants) => {
-    localStorage.setItem("plants" , JSON.stringify(plants))
-}
+const savePLants = (plants) => {localStorage.setItem("plants" , JSON.stringify(plants))}
 
 showModal.addEventListener("click" , ()=> {
     plantModal.classList.remove("hidden")
@@ -54,7 +52,8 @@ if (editingId !== null){
 
     plants.push(newPlant)
 }
-savePLants(plants)
+    savePLants(plants)
+
 plantModal.classList.add("hidden")
 plantForm.reset()
 })
@@ -70,7 +69,7 @@ cardsHolder.addEventListener("click" ,  (e) => {
     if(button.dataset.action === "edit"){
         const plant = getPlants().find(plant => plant.id === id)
         if(!plant) return ;
-        editingId = Number(plant.id)
+        editingId = plant.id
         plantName.value = plant.name
         plantNameScience.value = plant.scientificName;
         plantCategory.value = plant.category;
@@ -81,11 +80,10 @@ cardsHolder.addEventListener("click" ,  (e) => {
         plantImage.value = plant.image;
         plantModal.classList.remove("hidden")
         SaveModal.textContent = "Mettre a jour"
-        
     }
+    
     if (button.dataset.action === "delete") {
         if(!confirm("Voulez-vous supprimer ce produit ?")) return;
         savePLants().filter(plant => String(plant.id) !== id)
     }
-
 })
