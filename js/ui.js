@@ -19,8 +19,8 @@ export function renderPlants(plants){
                 <span class="plant-price font-bold text-red-600">Prix: ${plant.price} DH</span>
             </div>
             <div> 
-            <button id="editBtn" data-action="editBtn" class="bg-red-500 p-1 text-white cursor-pointer rounded-lg">Modifier</button>
-            <button id="deleteBtn" data-action="deleteBtn" class="bg-red-500 p-1 text-white cursor-pointer rounded-lg">Supprimer</button>
+            <button data-action="edit" data-id="${plant.id}" class="bg-red-500 p-1 text-white cursor-pointer rounded-lg">Modifier</button>
+            <button data-action="delete" data-id="${plant.id}" class="bg-red-500 p-1 text-white cursor-pointer rounded-lg">Supprimer</button>
             </div>
         </div>
         `
@@ -44,4 +44,46 @@ export function getTotalCategories(plants){
  document.getElementById("total-qte").textContent = totalQte
  document.getElementById("total-price").textContent = `${totalValue} DH`;
  document.getElementById("critical-stock").textContent =  restock + " Ref"
+}
+
+export function selectCategorie(plants){
+        const selectCat = document.getElementById("p-categories")
+        selectCat.addEventListener("change" , (e) => {
+            const result = plants.filter(p => {
+                return e.target.value === "Tout" || p.category === e.target.value
+            })
+            renderPlants(result)
+        })
+}
+
+export function inpSearch(plants){
+    const searchInput = document.getElementById("filterInput")
+        searchInput.addEventListener("input" , () => {
+            const text = searchInput.value.toLowerCase().trim()
+            const result = plants.filter(p => p.name.toLowerCase().includes(text))
+            renderPlants(result)
+        })
+}
+
+export function sortBy(plants){
+    const sorted = document.getElementById("p-trier")
+     sorted.addEventListener("change", (e) => {
+        const result = [...plants]   
+        
+        if (e.target.value === "az") {
+            result.sort((a, b) => a.name.localeCompare(b.name))
+        } else if (e.target.value === "za") {
+            result.sort((a, b) => b.name.localeCompare(a.name))
+        } else if (e.target.value === "p-croi") {
+            result.sort((a, b) => a.price - b.price)
+        } else if (e.target.value === "p-decroi") {
+            result.sort((a, b) => b.price - a.price)
+        } else if (e.target.value === "s-croi") {
+            result.sort((a, b) => a.quantity - b.quantity)
+        } else if (e.target.value === "s-decroi") {
+            result.sort((a, b) => b.quantity - a.quantity)
+        }
+
+        renderPlants(result)
+    })
 }
