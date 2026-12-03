@@ -1,6 +1,7 @@
 
-import { renderPlants, getTotalCategories } from "./ui.js";
+import { renderPlants, getTotalCategories , selectCategorie, inpSearch , sortBy } from "./ui.js";
 import { getData } from "./api.js";
+
 
 let plants = []
 const showPlants = () => {
@@ -25,10 +26,14 @@ const loadPlants = async () => {
         }
         renderPlants(plants)
         getTotalCategories(plants)
+        selectCategorie(plants)
+        inpSearch(plants)
+        sortBy(plants)
      } catch (error){
             console.error(error)
             message.textContent = " Impossible de charger kes plantes"
         }
+        message.textContent = ""
 };
 
 loadPlants();
