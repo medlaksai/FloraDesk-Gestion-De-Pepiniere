@@ -1,31 +1,34 @@
 
-import { renderPlants } from "./ui.js";
+import { renderPlants, getTotalCategories } from "./ui.js";
 import { getData } from "./api.js";
 
-let plants = [];
-
+let plants = []
+const showPlants = () => {
+    try {
+        const data = JSON.parse(localStorage.getItem("plants"))
+        return Array.isArray(data) ? data : []
+    } catch {
+        return []
+    }
+}
 const loadPlants = async () => {
     const message = document.querySelector("#error-msg");
 
-    if (!message) {
-        console.error("L'élément #error-msg est introuvable");
-        return;
-    }
-
-    message.textContent = "Chargement...";
-
     try {
-        plants = await getData();
+        message.textContent = "Chargement...";
 
-        renderPlants(plants);
+        plants = showPlants();
 
-        message.textContent = "";
-
-    } catch (error) {
-        console.error("Erreur lors du chargement :", error);
-
-        message.textContent = "Impossible de charger les plantes.";
-    }
+        if (plants.length === 0){
+            plants = await getData()
+            localStorage.setItem("plants" , JSON.stringify(plants))
+        }
+        renderPlants(plants)
+        getTotalCategories(plants)
+     } catch (error){
+            console.error(error)
+            message.textContent = " Impossible de charger kes plantes"
+        }
 };
 
 loadPlants();
