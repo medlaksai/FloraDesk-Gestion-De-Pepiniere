@@ -5,7 +5,7 @@ const cardsArea = document.getElementById("cards-holder")
 export function renderPlants(plants){
     cardsArea.innerHTML = ""
     cardsArea.innerHTML = plants.map((plant) =>  `
-        <div class="flex flex-col w-full border border-stone-400 p-2 bg-white rounded-lg gap-2 shadow-lg">
+        <div class="card flex flex-col w-full border border-stone-400 p-2 bg-white rounded-lg gap-2 shadow-lg">
         <img class="plant-img w-full h-40 object-cover rounded-md" src="${plant.image}" alt="">
                 <h4 class="plant-name font-bold">${plant.name}</h4>
             <div class="flex flex-col">
@@ -52,8 +52,10 @@ export function selectCategorie(plants){
             const result = plants.filter(p => {
                 return e.target.value === "Tout" || p.category === e.target.value
             })
+            getTotalCategories(result)
             renderPlants(result)
-        })
+            
+        })  
 }
 
 export function inpSearch(plants){
@@ -62,6 +64,8 @@ export function inpSearch(plants){
             const text = searchInput.value.toLowerCase().trim()
             const result = plants.filter(p => p.name.toLowerCase().includes(text))
             renderPlants(result)
+             getTotalCategories(result)
+            
         })
 }
 
