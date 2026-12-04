@@ -1,7 +1,7 @@
 
 import { renderPlants, getTotalCategories , selectCategorie, inpSearch , sortBy } from "./ui.js";
 import { getData } from "./api.js";
-
+import "./weather.js"
 
 let plants = []
 const showPlants = () => {
