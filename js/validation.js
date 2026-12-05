@@ -1,6 +1,6 @@
 export const REGEX = {
-    name : /^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ' -]{1,20}$/,
-    scientificName: /^[A-Za-z][A-Za-z .×'-]{0,20}$/,
+    name : /^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ' -]{1,49}$/,
+    scientificName: /^[A-Za-z][A-Za-z .×'-]{0,59}$/,
     quantity: /^\d{1,6}$/,
     price: /^\d{1,6}([.,]\d{1,2})?$/,
 }
