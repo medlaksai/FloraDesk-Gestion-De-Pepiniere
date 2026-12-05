@@ -27,6 +27,7 @@ const savePLants = (plants) => {localStorage.setItem("plants" , JSON.stringify(p
 
 showModal.addEventListener("click" , ()=> {
     plantModal.classList.remove("hidden")
+    SaveModal.textContent = "Enregistrer"
 })
 closeModal.addEventListener("click" , (e) => {
     e.preventDefault()
