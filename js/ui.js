@@ -62,7 +62,9 @@ export function inpSearch(plants){
     const searchInput = document.getElementById("filterInput")
         searchInput.addEventListener("input" , () => {
             const text = searchInput.value.toLowerCase().trim()
-            const result = plants.filter(p => p.name.toLowerCase().includes(text))
+            const result = plants.filter(p => p.name.toLowerCase().includes(text)
+            || p.scientificName.toLowerCase().includes(text)
+        )
             renderPlants(result)
              getTotalCategories(result)
             
