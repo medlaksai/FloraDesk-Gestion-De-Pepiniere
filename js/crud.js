@@ -32,6 +32,7 @@ closeModal.addEventListener("click" , (e) => {
     e.preventDefault()
     plantModal.classList.add("hidden")
     plantForm.reset()
+    editingId = null
 })
 
 
@@ -60,6 +61,7 @@ if (editingId !== null){
     savePLants(plants)
 
 plantModal.classList.add("hidden")
+editingId = null
 plantForm.reset()
 })
 
