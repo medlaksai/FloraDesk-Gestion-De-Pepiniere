@@ -59,8 +59,8 @@ cd FloraDesk-Gestion-De-Pepiniere-main
 
 ## 🔗 Liens
 
-- Dépôt GitHub : https://github.com/medlaksai/FloraDesk-Gestion-De-Pepiniere
-- Démo en ligne : #
+- Dépôt GitHub : [Link](https://github.com/medlaksai/FloraDesk-Gestion-De-Pepiniere)
+- Démo en ligne : [Link](https://floradesk-five.vercel.app/)
 
 ## 👤 Auteur
 
